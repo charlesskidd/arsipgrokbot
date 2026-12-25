@@ -182,7 +182,7 @@ function App() {
   const dark = theme.kind === "dark";
   const css = CSS_TEMPLATE.replace(/BG/g, theme.bg.base).replace(/INK/g, theme.text.primary).replace(/CARD/g, theme.bg.elevated).replace(/SUBTLE/g, theme.bg.subtle).replace(/SUB\b/g, theme.text.secondary).replace(/BORDER/g, theme.border.default);
   const [q, setQ] = useState("");
-  const [open, setOpen] = useState({ 0: true, 1: true });
+  const [open, setOpen] = useState({});
   const query = norm(q.trim());
   const searching = query.length > 0;
   const rows = useMemo(() => SECTIONS.flatMap((s, si) => s[1].map(([t, id, d]) => ({ sec: si, t, id, d }))), []);
