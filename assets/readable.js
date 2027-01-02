@@ -213,81 +213,57 @@
   function enhance(card){
     if(card.tagName==="BUTTON"||card.tagName==="A")return;
     var anchors=Array.prototype.filter.call(card.querySelectorAll("a[href]"),function(a){
-      return !a.closest(".rd-actions,.rd-source,[class*=-alink]")&&external(normalize(a.getAttribute("href")))&&
-        !/\/(?:u|users|users)\/\d+\/?$/.test(a.pathname);
+      return !a.closest(".rd-actions,.rd-source,[class*=-alink]")&&a.closest(CARDS)===card&&
+        external(normalize(a.getAttribute("href")))&&
+        !/\/(?:u|users)\/\d+\/?$/.test(a.pathname);
     });
     var primary=anchors.find(function(a){return /(^|\s)[a-z]+-(open|read)(\s|$)/.test(a.className);})||
       anchors.find(function(a){return /(52shuku\.net|jjwxc\.net)$/i.test(new URL(a.href).hostname);})||
       anchors[0];
     var url=primary?normalize(primary.getAttribute("href")):"";
-
-    var author="";
-    var metas=card.querySelectorAll('[class*="-dmeta"],.gy-a,.sm-meta,.bp-info');
-    Array.prototype.some.call(metas,function(m){
-      var t=clean(m.textContent);
-      var x=t.match(/^(?:Penulis|Pengarang|Author)\s*:\s*(.+)$/i);
-      if(x){author=x[1];return true;}
-      if(m.matches(".sm-meta")&&m.firstElementChild){
-        author=clean(m.firstElementChild.textContent).replace(/^✍\s*/u,"").trim();return true;
-      }
-      return false;
-    });
-    author=authorQuery(author);
-
-    var syn=card.querySelector('[class$="-syn"],.gy-syn,p.sm-syn');
-    var synopsis="";
-    if(syn){
-      var ps=syn.matches("p")?[syn]:Array.prototype.filter.call(syn.querySelectorAll("p"),function(p){return !p.closest("details,.rd-prose");});
-      synopsis=clean(ps.map(function(p){return p.textContent;}).join(" "));
-      if(!synopsis){
-        synopsis=clean(Array.prototype.filter.call(syn.childNodes,function(n){
-          return !(n.nodeType===1&&(n.matches('[class*="-lbl"],[class*="-synhead"],.rd-prose,details')));
-        }).map(function(n){return n.textContent;}).join(" "));
-      }
-    }
-    var id=mapped(url);
-    if(!id){
-      for(var i=0;i<anchors.length&&!id;i++)id=mapped(normalize(anchors[i].getAttribute("href")));
-    }
-    if(!lookup&&(url||id=== ""))loadLookup();
-    var twin="";
-    if(id)twin=GACHA+"kembaran.html?id="+id.split(":").map(function(x,i){return i===0?x:encodeURIComponent(x);}).join(":");
-    else if(lookup&&synopsis)twin=GACHA+"kembaran.html?custom="+encodeURIComponent(synopsis.slice(0,1600));
-
-    var sig=JSON.stringify([url,author,twin]);
     var st=actions.get(card);
-    if(st&&st.out.isConnected&&st.sig===sig)return;
-    var out=st&&st.out.isConnected?st.out:document.createElement("div");
-    out.className="rd-actions";
-    out.textContent="";
-    if(url){
-      out.appendChild(makeLink("Buka Tautan ↗",url,true));
+    if(!url)return;
+    if(!(st&&st.out.isConnected&&st.sig===url)){
+      var out=st&&st.out.isConnected?st.out:document.createElement("div");
+      out.className="rd-actions";
+      out.textContent="";
+      out.appendChild(makeLink("Baca",url,true));
       var cp=document.createElement("button");cp.type="button";cp.className="rd-btn rd-copy";cp.textContent="Salin Tautan";
       cp.addEventListener("click",function(e){e.preventDefault();e.stopPropagation();copy(url);});
       out.appendChild(cp);
-    }
-    if(twin)out.appendChild(makeLink("Cari Kembaran ↗",twin,false));
-    if(author)out.appendChild(makeLink("Atlas Penulis ↗",GACHA+"penulis.html?q="+encodeURIComponent(author)+"&exact=1",false));
-    if(!out.isConnected){
-      var box=card.querySelector('[class$="-openrow"],.sm-actions,.gy-actions,.fc-links,.bp-links');
-      if(box){
-        if(box.matches(".bp-links"))box.insertAdjacentElement("afterend",out);
-        else box.insertAdjacentElement("afterend",out);
-      }else{
-        var bottom=card.querySelector('[class$="-close2"]');
-        if(bottom&&bottom.parentNode)bottom.parentNode.insertBefore(out,bottom);
-        else card.appendChild(out);
+      if(!out.isConnected){
+        var box=card.querySelector('[class$="-openrow"],.sm-actions,.gy-actions,.fc-links,.bp-links');
+        if(box)box.insertAdjacentElement("afterend",out);
+        else{
+          var bottom=card.querySelector('[class$="-close2"]');
+          if(bottom&&bottom.parentNode)bottom.parentNode.insertBefore(out,bottom);
+          else card.appendChild(out);
+        }
       }
+      actions.set(card,{out:out,sig:url});
     }
-    // Pertahankan sumber alternatif dan tautan yang disimpan.
-    if(primary&&!primary.closest(".bp-links"))primary.classList.add("rd-old");
-    card.querySelectorAll("button").forEach(function(b){
-      if(!b.closest(".rd-actions")&&url&&(/salin\s*tautan/i.test(clean(b.textContent)+" "+(b.getAttribute("aria-label")||""))))
-        b.classList.add("rd-old");
+    card.querySelectorAll("a[href],button,summary").forEach(function(el){
+      if(el.closest(".rd-actions")||el.closest(CARDS)!==card)return;
+      var label=clean(el.textContent);
+      var aria=clean(el.getAttribute("aria-label"));
+      if(el.matches('[class*="-close"],[class*="close2"]')||/^(×|✕|x|tutup)$/i.test(label)||/tutup/i.test(aria))return;
+      var isRead=el.tagName==="A"&&(anchors.indexOf(el)>=0||/^(Baca|Buka|Buka Tautan|Buka Sumber|Cari Kembaran|Atlas Penulis|Cek di 52shuku)/i.test(label));
+      var isAction=el.tagName!=="A"&&/salin|simpan|tersimpan|mau dibaca|favorit|banding|kembaran|atlas penulis|kocok lagi|cek di 52|sinopsis lengkap|lihat sinopsis|baca selengkapnya|tampilkan selengkapnya/i.test(label+" "+aria);
+      if(isRead||isAction){
+        if(!el.classList.contains("rd-old"))el.classList.add("rd-old");
+      }
+      if(isAction&&/sinopsis|baca selengkapnya|tampilkan selengkapnya/i.test(label)){
+        var syn=card.querySelector('[class$="-syn"],.gy-syn,.sm-syn');
+        if(syn){
+          var host=syn.nextElementSibling&&syn.nextElementSibling.classList.contains("rd-prose")?syn.nextElementSibling:syn;
+          if(host.dataset.twoExpand!=="1"){
+            host.dataset.twoExpand="1";
+            host.style.cursor="pointer";
+          }
+        }
+      }
     });
-    actions.set(card,{out:out,sig:sig});
   }
-
   function scan(){
     timer=null;
     prose.forEach(function(st,el){if(!el.isConnected){st.out.remove();prose.delete(el);}});
