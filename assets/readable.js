@@ -144,7 +144,7 @@
       if(!/^https?:$/.test(u.protocol))return "";
       if(/(^|\.)jjwxc\.net$/i.test(u.hostname)){
         var m=u.pathname.match(/\/book2\/(\d+)/i),id=m?m[1]:u.searchParams.get("novelid");
-        if(id&&/^\d+$/.test(id))return "https://m.jjwxc.net/book2/"+id+"/1";
+        if(id&&/^\d+$/.test(id))return "https://m.jjwxc.net/book2/"+id;
       }
       return u.href;
     }catch(e){return "";}
@@ -156,7 +156,7 @@
   function loadLookup(){
     if(loading||lookup)return;
     loading=true;
-    fetch(new URL("data/reader-actions.json.gz?v=rapi2",base).href)
+    fetch(new URL("data/reader-actions.json.gz?v=link20270102",base).href)
     .then(function(r){if(!r.ok)throw new Error("Indeks tidak tersedia");return r.arrayBuffer();})
     .then(function(buf){
       var b=new Uint8Array(buf);
@@ -168,11 +168,11 @@
   }
   function mapped(url){
     if(!lookup||!url)return "";
-    var j=url.match(/^https?:\/\/m\.jjwxc\.net\/book2\/(\d+)\/1$/i);
+    var j=url.match(/^https?:\/\/m\.jjwxc\.net\/book2\/(\d+)(?:\/\d+)?$/i);
     if(j)return "jj:"+j[1];
     var m=url.match(/^https?:\/\/(?:www\.)?52shuku\.net\/(.+)$/i);
     if(m){
-      var k=m[1].replace(/[?#].*$/,"").replace(/\.html$/,"");
+      var k=m[1].replace(/[?#].*$/,"").replace(/\.html$/,"").replace(/_\d+$/,"");
       if(lookup.urls[k])return "52:"+lookup.urls[k];
     }
     if(lookup.extra&&lookup.extra[url])return "52:"+lookup.extra[url];
@@ -227,7 +227,7 @@
       var out=st&&st.out.isConnected?st.out:document.createElement("div");
       out.className="rd-actions";
       out.textContent="";
-      out.appendChild(makeLink("Baca",url,true));
+      out.appendChild(makeLink(/jjwxc\.net/i.test(url)?"Baca di JJWXC":(/52shuku\.net/i.test(url)?"Baca di 52shuku":"Baca"),url,true));
       var cp=document.createElement("button");cp.type="button";cp.className="rd-btn rd-copy";cp.textContent="Salin Tautan";
       cp.addEventListener("click",function(e){e.preventDefault();e.stopPropagation();copy(url);});
       out.appendChild(cp);
