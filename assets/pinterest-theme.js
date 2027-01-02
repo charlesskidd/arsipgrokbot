@@ -409,19 +409,17 @@
       ["52shuku/beranda.html","Novel",rel.indexOf("52shuku/")===0 || rel.indexOf("baihe-")===0],
       ["mangago/beranda.html","Manga",rel.indexOf("mangago/")===0 || rel.indexOf("dynasty/")===0],
       ["lyy/sampul.html","Komik",rel.indexOf("lyy/")===0 || rel.indexOf("xinzoruo/")===0],
-      ["buku-populer/beranda.html","Buku populer",rel.indexOf("buku-populer/")===0],
-      ["indeks/daftar-arsip-saya.html","Indeks",rel.indexOf("indeks/")===0]
     ];
     var header=document.createElement("header");
     header.id="pin-header";
     header.innerHTML=
       '<div class="pin-bar">'+
         '<a class="pin-brand" href="'+url("index.html")+'" aria-label="Arsip Grok Bot — beranda">'+
-          '<img src="'+url("favicon.svg?v=pin1")+'" alt="" width="40" height="40"><span>Arsip Grok Bot</span></a>'+
+          '<img src="'+url("favicon.svg?v=pin1")+'" alt="" width="40" height="40"><span>Arsip <em>Grok Bot</em></span></a>'+
         '<form class="pin-search" role="search" id="pin-form">'+
           '<span class="pin-search-icon">'+searchIcon+'</span>'+
           '<input id="pin-query" type="search" placeholder="Cari" aria-label="Cari di halaman ini" autocomplete="off">'+
-          '<button type="submit" aria-label="Cari" title="Cari">'+searchIcon+'</button>'+
+          '<button type="submit" aria-label="Cari" title="Cari">Cari</button>'+
         '</form>'+
         '<button type="button" id="pin-toggle" aria-label="Aktifkan mode gelap"></button>'+
         '<nav class="pin-nav" aria-label="Navigasi koleksi">'+

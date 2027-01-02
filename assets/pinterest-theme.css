@@ -201,3 +201,79 @@ html[data-pin-theme] body #root :is(.bk-toc,.fv-toc,.cm-toc,.bp-shelves){gap:12p
 @media(min-width:1100px){
  #pin-header .pin-search{max-width:900px;justify-self:center}
 }
+
+/* ===== Gaya Twitter + sentuhan Baihe JJWXC · Pinterest (tw1) ===== */
+:root,html[data-pin-theme]{--tw-brand:#E60023;--tw-brand-dark:#AD081B;--tw-bg:#FFFFFF;--tw-card:#FFFFFF;--tw-line:#E9E9E9;--tw-ink:#111111;--tw-muted:#5F5F5F;--tw-tint:#FFF0F2;--tw-chip:#F5F5F5;--tw-shadow:0 1px 2px rgba(0,0,0,.04),0 8px 22px rgba(230,0,35,.06)}
+html[data-pin-theme="dark"]{--tw-brand:#FF4D67;--tw-brand-dark:#FF7A8F;--tw-bg:#111111;--tw-card:#1C1C1C;--tw-line:#333333;--tw-ink:#F5F5F5;--tw-muted:#B3B3B3;--tw-tint:#35191D;--tw-chip:#262626;--tw-shadow:0 1px 2px rgba(0,0,0,.4)}
+html[data-pin-theme],html[data-pin-theme] body{background:var(--tw-bg)!important}
+
+/* Header ala Baihe JJWXC */
+html[data-pin-theme] body #pin-header{background:rgba(255,255,255,.97)!important;border-bottom:1px solid var(--tw-line)!important;backdrop-filter:blur(10px)}
+html[data-pin-theme="dark"] body #pin-header{background:rgba(17,17,17,.96)!important}
+html[data-pin-theme] body #pin-header::before{content:"";display:block;height:3px;background:linear-gradient(90deg,#E60023,#FF6B81)}
+html[data-pin-theme] body #pin-header .pin-bar{display:grid!important;grid-template-columns:auto minmax(0,1fr) auto!important;grid-template-areas:"brand search toggle" "nav nav nav"!important;align-items:center;gap:8px 10px!important;max-width:820px!important;padding:10px 14px 8px!important}
+html[data-pin-theme] body #pin-header .pin-brand{font-size:18px!important;gap:8px!important;color:var(--tw-ink)!important;font-weight:800!important;letter-spacing:-.03em!important}
+html[data-pin-theme] body #pin-header .pin-brand span{display:inline!important}
+html[data-pin-theme] body #pin-header .pin-brand em{font-style:normal;color:var(--tw-brand)}
+html[data-pin-theme] body #pin-header .pin-brand img{width:33px!important;height:33px!important;border-radius:9px 9px 9px 3px!important;box-shadow:0 4px 12px rgba(230,0,35,.22)}
+html[data-pin-theme] body #pin-header .pin-search{height:36px!important;border:1px solid var(--tw-line)!important;border-radius:10px!important;background:var(--tw-card)!important;padding:2px 2px 2px 4px!important;max-width:none!important}
+html[data-pin-theme] body #pin-header .pin-search:focus-within{border-color:var(--tw-brand)!important;box-shadow:0 0 0 3px rgba(230,0,35,.12)}
+html[data-pin-theme] body #pin-header .pin-search-icon{display:none!important}
+html[data-pin-theme] body #pin-header .pin-search input{font-size:13px!important;padding:0 6px 0 8px!important}
+html[data-pin-theme] body #pin-header .pin-search button{width:auto!important;height:30px!important;border-radius:7px!important;padding:0 11px!important;background:var(--tw-brand)!important;color:#fff!important;font:inherit;font-size:12px;font-weight:700}
+html[data-pin-theme] body #pin-header .pin-search button:hover{background:var(--tw-brand-dark)!important}
+html[data-pin-theme] body #pin-header #pin-toggle{width:36px!important;height:36px!important;min-width:36px!important;padding:0!important;border:1px solid var(--tw-line)!important;background:var(--tw-card)!important;color:var(--tw-ink)!important}
+html[data-pin-theme] body #pin-header #pin-toggle span{display:none!important}
+html[data-pin-theme] body #pin-header .pin-nav{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:4px!important;overflow:visible!important}
+html[data-pin-theme] body #pin-header .pin-nav a{height:auto!important;padding:7px 6px!important;border-radius:999px!important;font-size:12.5px!important;font-weight:700!important;color:var(--tw-ink)!important;background:transparent!important;transition:background .15s,color .15s}
+html[data-pin-theme] body #pin-header .pin-nav a:hover{background:var(--tw-tint)!important;color:var(--tw-brand)!important}
+html[data-pin-theme] body #pin-header .pin-nav a.active,html[data-pin-theme] body #pin-header .pin-nav a.active:hover{background:var(--tw-brand)!important;color:#fff!important;box-shadow:0 4px 12px rgba(230,0,35,.25)}
+@media (max-width:370px){
+ html[data-pin-theme] body #pin-header .pin-bar{grid-template-columns:minmax(0,1fr) auto!important;grid-template-areas:"brand toggle" "search search" "nav nav"!important}
+}
+@media (min-width:650px){
+ html[data-pin-theme] body #pin-header .pin-nav{display:flex!important;gap:8px!important}
+ html[data-pin-theme] body #pin-header .pin-nav a{padding:7px 16px!important;font-size:13px!important}
+ html[data-pin-theme] body #pin-header .pin-search{max-width:420px!important;justify-self:end!important}
+}
+
+/* Hero & kartu ala pin membulat */
+html[data-pin-theme] body #root :is(.dp-banner,.dp-hero,.gy-banner,.gy-hero,.bk-banner,.bk-hero,.fv-banner,.fv-hero,.bp-banner,.bp-hero,.fc-banner,.fc-hero,.jq-banner,.jq-hero,.jt-banner,.jt-hero,.ar-banner,.ar-hero,.cm-banner,.cm-hero,.sm-banner,.sm-hero){background:var(--tw-card)!important;border:1px solid var(--tw-line)!important;border-radius:24px!important;box-shadow:var(--tw-shadow)!important;text-align:left!important;padding:22px 18px 18px!important;position:relative;overflow:hidden!important}
+html[data-pin-theme] body #root :is(.dp-banner,.dp-hero,.gy-banner,.gy-hero,.bk-banner,.bk-hero,.fv-banner,.fv-hero,.bp-banner,.bp-hero,.fc-banner,.fc-hero,.jq-banner,.jq-hero,.jt-banner,.jt-hero,.ar-banner,.ar-hero,.cm-banner,.cm-hero,.sm-banner,.sm-hero)::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:linear-gradient(90deg,#E60023,#FF6B81);pointer-events:none}
+html[data-pin-theme] body #root :is(.dp-title,.gy-title,.bk-title,.fv-title,.bp-title,.fc-title,.jq-title,.jt-title,.ar-title,.cm-title,.sm-title,.bp-h1){text-align:left!important;margin-left:0!important;font-size:clamp(26px,6vw,40px)!important}
+html[data-pin-theme] body #root :is(.dp-kicker,.gy-kicker,.bk-kicker,.fv-kicker,.bp-kicker,.fc-kicker,.jq-kicker,.jt-kicker,.ar-kicker,.cm-kicker,.sm-kicker){text-align:left!important;color:var(--tw-brand)!important;letter-spacing:.14em!important;text-transform:uppercase!important;font-size:10.5px!important;font-weight:800!important}
+html[data-pin-theme] body #root :is(.dp-sub,.gy-sub,.bk-sub,.fv-sub,.bp-sub,.fc-sub,.jq-sub,.jt-sub,.ar-sub,.cm-sub,.sm-sub){font-size:15px!important;line-height:1.75!important;text-align:left!important}
+html[data-pin-theme] body #root :is([class$="-stat"],[class$="-kpi"]){border-radius:16px!important}
+html[data-pin-theme] body #root details{border-radius:18px!important;transition:box-shadow .15s,transform .15s}
+html[data-pin-theme] body #root details:hover{box-shadow:var(--tw-shadow)!important}
+html[data-pin-theme] body #root :is([class$="-chip"],[class$="-tag"]){border-radius:999px!important}
+html[data-pin-theme] :is(.ra-prose,.ra-syn,[class$="-syn"],[class$="-synopsis"]){font-size:15px!important;line-height:1.8!important}
+html[data-pin-theme] :is(.ra-prose,.ra-syn,[class$="-syn"],[class$="-synopsis"]) p+p{margin-top:12px!important}
+
+
+/* ===== Gaya keseluruhan Baihe JJWXC · warna Pinterest (jj1) ===== */
+html[data-pin-theme],html[data-pin-theme] body{background:#FFFFFF!important}
+html[data-pin-theme] body #pin-header::before{display:none!important}
+html[data-pin-theme] body #root :is(.dp-banner,.dp-hero,.gy-banner,.gy-hero,.bk-banner,.bk-hero,.fv-banner,.fv-hero,.bp-banner,.bp-hero,.fc-banner,.fc-hero,.jq-banner,.jq-hero,.jt-banner,.jt-hero,.ar-banner,.ar-hero,.cm-banner,.cm-hero,.sm-banner,.sm-hero){background:linear-gradient(135deg,#FFF0F2,#FFF8F8 55%,#FFFFFF)!important;border:1px solid #F6D5DA!important;border-radius:22px!important;box-shadow:0 8px 22px rgba(17,17,17,.06)!important;padding:24px 20px 18px!important;text-align:left!important}
+html[data-pin-theme] body #root :is(.dp-banner,.dp-hero,.gy-banner,.gy-hero,.bk-banner,.bk-hero,.fv-banner,.fv-hero,.bp-banner,.bp-hero,.fc-banner,.fc-hero,.jq-banner,.jq-hero,.jt-banner,.jt-hero,.ar-banner,.ar-hero,.cm-banner,.cm-hero,.sm-banner,.sm-hero)::before{display:none!important}
+html[data-pin-theme="dark"] body #root :is(.dp-banner,.dp-hero,.gy-banner,.gy-hero,.bk-banner,.bk-hero,.fv-banner,.fv-hero,.bp-banner,.bp-hero,.fc-banner,.fc-hero,.jq-banner,.jq-hero,.jt-banner,.jt-hero,.ar-banner,.ar-hero,.cm-banner,.cm-hero,.sm-banner,.sm-hero){background:linear-gradient(135deg,#35191D,#1C1C1C)!important;border-color:#4A2329!important}
+html[data-pin-theme] body #root :is(.dp-title,.gy-title,.bk-title,.fv-title,.bp-title,.fc-title,.jq-title,.jt-title,.ar-title,.cm-title,.sm-title,.bp-h1){font-size:clamp(30px,8.5vw,40px)!important;line-height:1.12!important;letter-spacing:-.04em!important;font-weight:700!important}
+html[data-pin-theme] body #root :is(.dp-sub,.gy-sub,.bk-sub,.fv-sub,.bp-sub,.fc-sub,.jq-sub,.jt-sub,.ar-sub,.cm-sub,.sm-sub,.rd-prose,.rd-prose p){font-size:15px!important;line-height:1.75!important}
+html[data-pin-theme] body #root :is(.dp-stats,.gy-stats,.bk-stats){display:grid!important;grid-template-columns:repeat(auto-fit,minmax(90px,1fr))!important;gap:0!important;margin-top:22px!important;padding-top:16px!important;border-top:1px solid #E9E9E9!important;background:transparent!important}
+html[data-pin-theme] body #root :is(.dp-stat,.gy-stat,.bk-stat){background:transparent!important;border:0!important;border-radius:0!important;padding:0 6px 0 12px!important;text-align:left!important;box-shadow:none!important}
+html[data-pin-theme] body #root :is(.dp-stat,.gy-stat,.bk-stat)+*{border-left:1px solid #E9E9E9!important}
+html[data-pin-theme] body #root :is(.dp-stat,.gy-stat,.bk-stat) b{display:block;font-size:26px!important;line-height:1.15!important;font-weight:700!important}
+html[data-pin-theme="dark"] body #root :is(.dp-stats,.gy-stats,.bk-stats),html[data-pin-theme="dark"] body #root :is(.dp-stat,.gy-stat,.bk-stat)+*{border-color:#333333!important}
+
+/* Bagian: kartu putih bergaris aksen kiri ala Rak Genre */
+html[data-pin-theme] body #root :is(.dp-sec,details){background:#FFFFFF!important;border:1px solid #E9E9E9!important;border-left:4px solid #E60023!important;border-radius:14px!important;box-shadow:none!important}
+html[data-pin-theme] body #root :is(.dp-sec,details):hover{box-shadow:0 6px 18px rgba(17,17,17,.07)!important}
+html[data-pin-theme="dark"] body #root :is(.dp-sec,details){background:#1C1C1C!important;border-color:#333333!important;border-left-color:#FF4D67!important}
+html[data-pin-theme] body #root :is(.dp-badge,.gy-badge){background:#FFF0F2!important;color:#CC001F!important;border-radius:999px!important}
+html[data-pin-theme] body #root :is(.dp-searchbox,.gy-searchbox){border-radius:10px!important;background:#FFFFFF!important;border:1px solid #E9E9E9!important}
+html[data-pin-theme] body #root :is(.dp-tool,.gy-tool){border-radius:10px!important}
+html[data-pin-theme] body #root :is([class$="-chip"],[class$="-tag"]){border-radius:100px!important;font-weight:700!important}
+html[data-pin-theme] body #root :is(.ra-btn,[class$="-btn"]){border-radius:12px!important}
+html[data-pin-theme] body #root .dp-wrap > section.dp-sec,html[data-pin-theme] body #root .dp-wrap > details{border-left:4px solid #E60023!important;border-radius:14px!important}
+html[data-pin-theme="dark"] body #root .dp-wrap > section.dp-sec,html[data-pin-theme="dark"] body #root .dp-wrap > details{border-left-color:#FF4D67!important}
+html[data-pin-theme] body #root :is(.dp-stats,.gy-stats) :is(.dp-stat,.gy-stat){background:transparent!important;border-top:0!important;border-right:0!important;border-bottom:0!important;box-shadow:none!important}
